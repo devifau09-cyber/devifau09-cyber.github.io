@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Kesehatan - Santika Devi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4cc9f0;
+            --secondary: #4361ee;
+            --accent: #f72585;
+            --bg: #e0f2fe;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 420px;
+            height: 680px;
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            padding: 30px;
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--secondary); font-size: 1.4rem; margin-bottom: 15px; }
+        
+        /* Gaya Narasi Halaman 1 */
+        .narasi { 
+            font-size: 0.9rem; 
+            line-height: 1.6; 
+            text-align: justify; 
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 250px;
+            margin: 15px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Agar gambar tidak terpotong */
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 45px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.4);
+        }
+
+        .btn:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .author-name { color: var(--accent); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="page active" id="page1">
+            <span style="font-size: 3rem; margin-bottom: 10px;">✋</span>
+            <h1>Pentingnya Mencuci Tangan</h1>
+            <div class="narasi">
+                Mencuci tangan adalah cara sederhana untuk menjaga kebersihan dan kesehatan. Tangan yang bersih dapat mencegah penyebaran kuman dan penyakit. Langkah-langkah mencuci tangan yang benar meliputi membasahi tangan dengan air bersih, menggunakan sabun, menggosok seluruh bagian tangan, membilas hingga bersih, dan mengeringkan tangan. Dengan membiasakan mencuci tangan, kesehatan dapat terjaga.
+            </div>
+            <button class="btn" onclick="nextPage('page2')">Lihat Langkah</button>
+        </div>
+
+        <div class="page" id="page2">
+            <h1>Langkah-Langkah</h1>
+            <div class="img-container">
+                <img src="langkah-langkah.jpeg" alt="Langkah Cuci Tangan">
+            </div>
+            <p style="font-size: 0.85rem;">Ikuti gerakan ini selama 20-40 detik agar kuman mati sempurna.</p>
+            <button class="btn" onclick="nextPage('page3')">Kapan Cuci Tangan?</button>
+        </div>
+
+        <div class="page" id="page3">
+            <h1>Kapan Harus Cuci Tangan?</h1>
+            <div class="img-container">
+                <img src="kapan-cuci-tangan.jpeg" alt="Waktu Cuci Tangan">
+            </div>
+            <p style="font-size: 0.85rem;">Jangan lupa cuci tangan setelah beraktivitas di luar atau memegang benda kotor.</p>
+            <button class="btn" onclick="nextPage('page4')">Manfaat</button>
+        </div>
+
+        <div class="page" id="page4">
+            <h1>Manfaat Cuci Tangan</h1>
+            <div class="img-container">
+                <img src="setelah-cuci-tangan.jpeg" alt="Manfaat Cuci Tangan">
+            </div>
+            <div class="narasi" style="text-align: center; border-left: none; border-bottom: 5px solid var(--accent);">
+                Mencegah penyakit menular, melindungi diri dan keluarga, serta menciptakan lingkungan yang sehat.
+            </div>
+            <button class="btn" onclick="nextPage('page5')">Selesai</button>
+        </div>
+
+        <div class="page" id="page5">
+            <h1 style="color: var(--accent);">Terima Kasih!</h1>
+            <p>Budayakan hidup sehat mulai dari tangan kita.</p>
+            
+            <div class="footer">
+                <p><strong>Website Edukasi Kesehatan</strong></p>
+                <p>Dibuat Oleh:</p>
+                <p class="author-name">Devi Fauziah</p>
+                <p class="author-name">XI-RPL-2</p>
+            </div>
+            
+            <button class="btn" onclick="nextPage('page1')" style="background: #333;">Ulangi Materi</button>
+        </div>
+
+    </div>
+
+    <script>
+        function nextPage(id) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Tampilkan halaman tujuan
+            document.getElementById(id).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

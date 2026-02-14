@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edukasi Cuci Tangan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+
+/* FIX HP FULLSCREEN */
+html,body{
+height:100%;
+width:100%;
+overflow:hidden;
+background:black;
+}
+
+/* progress bar */
+#progress{
+position:fixed;top:0;left:0;height:5px;background:white;width:0%;z-index:999}
+
+/* SLIDE FULLSCREEN FIX */
+.slide{
+width:100vw;
+height:100vh;
+height:100dvh;
+min-height:100vh;
+min-height:100dvh;
+position:absolute;
+top:0;left:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:5vw;
+text-align:center;
+color:white;
+opacity:0;
+pointer-events:none;
+transform:scale(1.05);
+transition: 0.9s;
+overflow:hidden;
+}
+.active{opacity:1;transform:scale(1);pointer-events:auto}
+
+/* BACKGROUND */
+.s1{background:linear-gradient(45deg,#00c6ff,#0072ff)}
+.s2{background:linear-gradient(45deg,#ff9966,#ff5e62)}
+.s3{background:linear-gradient(45deg,#56ab2f,#a8e063)}
+.s4{background:linear-gradient(45deg,#8e2de2,#4a00e0)}
+.s5{background:linear-gradient(45deg,#ff9a9e,#fad0c4)}
+.s6{background:linear-gradient(45deg,#00b09b,#96c93d)}
+.s7{background:linear-gradient(45deg,#6258f0,#ff7070)}
+
+
+/* FONT RESPONSIVE */
+h1{font-size:clamp(26px,6vw,52px);margin-bottom:20px}
+h2{font-size:clamp(22px,5vw,36px);margin-bottom:15px}
+p{font-size:clamp(16px,3.5vw,20px);max-width:850px}
+
+/* BUTTON */
+.btn{
+margin-top:25px;
+padding:14px 35px;
+font-size:clamp(16px,4vw,22px);
+border:none;border-radius:40px;
+background:white;color:#333;
+cursor:pointer;
+box-shadow:0 0 15px white;
+transition:0.3s}
+.btn:hover{transform:scale(1.1);box-shadow:0 0 25px white}
+
+/* IMAGES RESPONSIVE */
+img{max-width:35vw;height:auto}
+.kid{max-width:180px;animation:shake 2s infinite}
+.icon{max-width:110px;animation:float 3s infinite}
+.flex{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
+
+/* ANIMATION */
+@keyframes shake{
+0%{transform:rotate(0)}
+25%{transform:rotate(2deg)}
+50%{transform:rotate(0)}
+75%{transform:rotate(-2deg)}
+100%{transform:rotate(0)}
+}
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+/* ANIMASI FOTO BERDENYUT */
+.pulse{
+  animation: pulse 1.8s infinite;
+}
+
+
+@keyframes pulse{
+  0%{
+    transform: scale(1);
+  }
+  50%{
+    transform: scale(1.15);
+  }
+  100%{
+    transform: scale(1);
+  }
+}
+
+
+/* EXTRA MOBILE */
+@media(max-width:600px){
+.icon{max-width:80px}
+.kid{max-width:130px}
+.pulse{max-width:600px}
+}
+</style>
+</head
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="Musik.mp3" type="audio/mpeg">
+</audio>
+
+<div id="progress"></div>
+
+
+<!-- SLIDE 1 -->
+<div class="slide s1 active">
+<h1>Cara Mencuci tangan dengan baik dan benar</h1>
+<p>
+Mencuci tangan adalah cara sederhana untuk menjaga kebersihan dan kesehatan. 
+Tangan yang bersih dapat mencegah penyebaran kuman dan penyakit. 
+Langkah-langkah mencuci tangan yang benar meliputi membasahi tangan dengan air bersih, 
+menggunakan sabun, menggosok seluruh bagian tangan, membilas hingga bersih, 
+dan mengeringkan tangan. Dengan membiasakan mencuci tangan, kesehatan dapat terjaga.
+</p>
+<button class="btn" onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide s2">
+<h1>Ayoo Cuci tangan mu agar terhindar dari kuman</h1>
+<h2>Siap? Ready 🚀</h2>
+<img class="kid" src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png">
+<button class="btn" onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide s3">
+<h1>Tahapan Mencuci Tangan</h1>
+<div class="flex">
+<img class="icon" src="gmbr1.png">
+<img class="icon" src="gmbr2.png">
+<img class="icon" src="gmbr3.png">
+<img class="icon" src="gmbr4.png">
+<img class="icon" src="gmbr5.png">
+</div>
+<p>
+Basahi tangan dengan air bersih<br>
+Gunakan sabun secukupnya<br>
+Bersihkan semua area tangan dengan benar<br>
+Bilas hingga besih<br>
+Keringkan dengan tisu/handuk<br>
+</p>
+<img class="kid" src="">
+<button class="btn" onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide s4">
+<h1>Kapan sih harus cuci Tangan?</h1>
+<div class="flex">
+<img class="icon" src="1.png">
+<img class="icon" src="2.png">
+<img class="icon" src="3.png">
+<img class="icon" src="4.png">
+<img class="icon" src="5.png">
+<img class="icon" src="6.png">
+</div>
+<p>
+Sebelum makan<br>
+Setelah dari toilet<br>
+Setelah dari luar rumah<br>
+Setelah pegang benda kotor<br>
+Setelah batuk/bersin atau pegang hewan/sampah
+</p>
+<button class="btn" onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide s5">
+<h1>Manfaat cuci Tangan</h1>
+<img class="kid" src="https://cdn-icons-png.flaticon.com/512/2785/2785544.png">
+<img class="kid" src="Kuman.png">
+<p>
+Membunuh kuman dan virus<br>
+Mencegah penyakit (diare, flu, dll)<br>
+Menjaga kebersihan tubuh<br>
+Melindungi orang di sekitar kita
+</p>
+<button class="btn" onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide s6">
+<h1>Website Edukasi Kesehatan</h1>
+<p>Dibuat oleh<br>
+</p>
+<h2>Devi Fauziah</h2>
+<h2>Santika</h2>
+<h2>Salfa alena eka putri</h2> 
+<h2>Siti andini</h2>
+<button class="btn" onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide s7">
+<h1>Terimakasih</h1>
+<img class="pulse" src="love.png">
+
+<button class="btn" onclick="restart()">Ulangi?</button>
+</div>
+
+<script>
+let slide=0;
+let slides=document.querySelectorAll(".slide");
+let music=document.getElementById("bgMusic");
+
+/* 📱 AUTOPLAY MUSIK UNTUK HP & LAPTOP */
+document.addEventListener("click", function(){
+    music.play();
+},{ once:true });
+
+/* 🔉 volume biar lembut */
+music.volume = 0.35;
+
+function next(){
+slides[slide].classList.remove("active");
+slide++;
+slides[slide].classList.add("active");
+document.getElementById("progress").style.width=(slide/(slides.length-1))*100+"%";
+}
+
+/* 🔄 RESTART KE SLIDE AWAL */
+function restart(){
+slides[slide].classList.remove("active");
+slide = 0;
+slides[slide].classList.add("active");
+document.getElementById("progress").style.width="0%";
+}
+</script>
+
+
+</body>
+</html>
